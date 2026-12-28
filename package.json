@@ -1,6 +1,6 @@
 {
   "name": "pi-agent-bundles",
-  "version": "0.11.3",
+  "version": "0.12.0",
   "private": true,
   "description": "Git-distributed Pi agent bundles for Multica and project-specific runtime defaults.",
   "type": "module",
@@ -46,7 +46,8 @@
     "@bufbuild/protobuf": "1.10.0",
     "@connectrpc/connect": "1.7.0",
     "@cursor/sdk": "1.0.31",
-    "@howaboua/pi-codex-conversion": "^3.0.52",
+    "@howaboua/pi-codex-conversion": "^5.5.0",
+    "@howaboua/pi-codex-provider": "0.1.4",
     "@rahularya01/pi-cursor": "1.4.39",
     "pi-cursor-embedded-compat": "0.2.9",
     "pi-cursor-sdk": "0.3.6",
@@ -62,6 +63,7 @@
     "@connectrpc/connect",
     "@cursor/sdk",
     "@howaboua/pi-codex-conversion",
+    "@howaboua/pi-codex-provider",
     "@rahularya01/pi-cursor",
     "pi-cursor-embedded-compat",
     "pi-cursor-sdk",
@@ -72,15 +74,15 @@
     "pi-smart-fetch"
   ],
   "peerDependencies": {
-    "@earendil-works/pi-ai": "*",
-    "@earendil-works/pi-coding-agent": "*",
-    "@earendil-works/pi-tui": "*",
+    "@earendil-works/pi-ai": ">=1.10.0",
+    "@earendil-works/pi-coding-agent": ">=1.10.0",
+    "@earendil-works/pi-tui": ">=1.10.0",
     "typebox": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-ai": "1.5.2",
-    "@earendil-works/pi-coding-agent": "1.5.2",
-    "@earendil-works/pi-tui": "1.5.2",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-tui": "1.10.0",
     "@types/node": "^26.6.12",
     "typebox": "latest",
     "typescript": "7.1.2"
@@ -90,6 +92,7 @@
     "@connectrpc/connect",
     "@cursor/sdk",
     "@howaboua/pi-codex-conversion",
+    "@howaboua/pi-codex-provider",
     "@rahularya01/pi-cursor",
     "pi-cursor-embedded-compat",
     "pi-cursor-sdk",

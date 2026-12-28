@@ -3,7 +3,8 @@ import modelFallback from "../../../node_modules/pi-model-fallback/extensions/in
 import seedModelFallback from "../../../shared/extensions/seed-model-fallback.ts";
 import smartFetch from "../../../node_modules/pi-smart-fetch/dist/index.js";
 import multicaSpine from "../../../node_modules/pi-multica-spine/extensions/index.ts";
-import codexConversion from "../../../node_modules/@howaboua/pi-codex-conversion/src/index.ts";
+import codexConversion from "../../../node_modules/@howaboua/pi-codex-conversion/dist/index.js";
+import codexProvider from "../../../node_modules/@howaboua/pi-codex-provider/dist/index.js";
 import status from "./status.ts";
 
 export default async function IosCodex55PlannerBundle(pi: ExtensionAPI) {
@@ -12,5 +13,6 @@ export default async function IosCodex55PlannerBundle(pi: ExtensionAPI) {
   await smartFetch(pi);
   await multicaSpine(pi);
   await codexConversion(pi);
+  await codexProvider(pi);
   await status(pi);
 }

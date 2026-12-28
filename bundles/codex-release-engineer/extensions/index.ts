@@ -6,7 +6,8 @@ import nonAsciiGuard from "../../../node_modules/pi-fff-non-ascii-guard/extensio
 import smartFetch from "../../../node_modules/pi-smart-fetch/dist/index.js";
 import multicaSpine from "../../../node_modules/pi-multica-spine/extensions/index.ts";
 import postContextGuard from "../../../shared/multica-run-guard/extensions/multica-run-guard.ts";
-import codexConversion from "../../../node_modules/@howaboua/pi-codex-conversion/src/index.ts";
+import codexConversion from "../../../node_modules/@howaboua/pi-codex-conversion/dist/index.js";
+import codexProvider from "../../../node_modules/@howaboua/pi-codex-provider/dist/index.js";
 import status from "./status.ts";
 
 export default async function CodexReleaseEngineerBundle(pi: ExtensionAPI) {
@@ -18,5 +19,6 @@ export default async function CodexReleaseEngineerBundle(pi: ExtensionAPI) {
   await multicaSpine(pi);
   await postContextGuard(pi);
   await codexConversion(pi);
+  await codexProvider(pi);
   await status(pi);
 }
