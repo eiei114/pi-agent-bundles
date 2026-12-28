@@ -69,7 +69,7 @@ Install the Git package on each runtime, then point `-e` at Pi's documented Git 
 pi install git:github.com/eiei114/pi-agent-bundles
 ```
 
-Codex bundles now require Pi `>=1.10.0` (raised from the Pi `1.1.0` minimum of Codex Conversion 3.x). Codex toolkit settings moved to `/pcc`, provider settings/compaction/usage moved to `/openai-codex`, and the default VM Code mode exposes only `exec` and `wait` at top level while `read`, `bash`, `edit`, `write`, `exec_command`, `write_stdin`, `apply_patch`, `view_image`, other Pi extension tools, and MCP tools are called through `exec`. See `CHANGELOG.md` for the full behavior change list.
+Codex bundles now require Pi `>=1.10.0` (raised from the Pi `1.1.0` minimum of Codex Conversion 3.x). Codex toolkit settings moved to `/pcc`, provider settings/compaction/usage moved to `/openai-codex`, and the default VM Code mode exposes only `exec` and `wait` at top level while `exec_command`, `write_stdin`, `apply_patch`, `view_image`, other Pi extension tools, and MCP tools are called through `exec`. Run shell reads and commands with `tools.exec_command` and edits with `tools.apply_patch`; `read`, `bash`, `edit`, and `write` are not available in this mode. An existing `pi-codex-conversion.json` that still sets `compaction.continuity` to `notes` or `notes-and-compaction` stops every agent turn, including unattended runs. Before upgrading, set it to `compaction`, or load a Notes owner such as `npm:@howaboua/pi-agent-comms` explicitly. See `CHANGELOG.md` for the full behavior change list.
 
 Verify before enabling scheduled work:
 
