@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.2 - 2026-12-29
+
+### Changed
+
+- Bump the Pi SDK development/test pins (`@earendil-works/pi-ai`, `@earendil-works/pi-coding-agent`, and `@earendil-works/pi-tui`) from `1.5.0` to `1.5.2`. Bundle runtime code is unchanged.
+
 ## 0.11.1
 
 ### Fixed
