@@ -6,6 +6,8 @@ Bundle slug: `ios-codex55-planner`
 
 Planning/review role for iOS architecture, issue slicing, App Store/privacy checks, testing strategy, and design guardrails.
 
+Codex toolkit: `@howaboua/pi-codex-conversion` 5.5 with `@howaboua/pi-codex-provider` 0.1.4 (requires Pi `>=1.10.0`). Configure toolkit settings with `/pcc` and provider settings with `/openai-codex`. The default VM Code mode exposes only `exec` and `wait`; call `read`, `bash`, `edit`, `write`, `exec_command`, `write_stdin`, `apply_patch`, `view_image`, other Pi extension tools, and MCP tools through `exec`.
+
 ## Resources
 
 - `extensions/index.ts` — loads this bundle's role-specific extension profile.

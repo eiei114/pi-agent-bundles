@@ -19,6 +19,8 @@ const forbiddenGlobalExtensions = [
   "./node_modules/pi-multica-spine/extensions",
   "./node_modules/context-mode/build/adapters/pi/extension.js",
   "./node_modules/@howaboua/pi-codex-conversion/src/index.ts",
+  "./node_modules/@howaboua/pi-codex-conversion/dist/index.js",
+  "./node_modules/@howaboua/pi-codex-provider/dist/index.js",
   "./node_modules/@offbynan/pi-cursor-provider/index.ts",
   "./node_modules/pi-cursor-embedded-compat/extensions/index.ts",
   "./node_modules/pi-cursor-sdk/src/index.ts",
@@ -63,45 +65,45 @@ const bundlesWithoutModelFallback = new Set();
 const genericExtensionProfiles = {
   "cursor-composer-builder": {
     includes: ["@rahularya01/pi-cursor", "pi-multica-spine"],
-    excludes: ["pi-smart-fetch", "pi-mcp-adapter", "@howaboua/pi-codex-conversion"],
+    excludes: ["pi-smart-fetch", "pi-mcp-adapter", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
   },
   "cursor-composer-core": {
     includes: ["@rahularya01/pi-cursor", "pi-multica-spine"],
-    excludes: ["pi-smart-fetch", "pi-mcp-adapter", "@howaboua/pi-codex-conversion"],
+    excludes: ["pi-smart-fetch", "pi-mcp-adapter", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
   },
   "cursor-composer-connected": {
     includes: ["pi-smart-fetch", "@rahularya01/pi-cursor"],
-    excludes: ["pi-mcp-adapter", "@howaboua/pi-codex-conversion"],
+    excludes: ["pi-mcp-adapter", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
   },
   "codex-release-engineer": {
-    includes: ["@howaboua/pi-codex-conversion"],
+    includes: ["@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
     excludes: ["pi-mcp-adapter", "@offbynan/pi-cursor-provider"],
   },
   "pi-glm-builder": {
     includes: ["pi-fff", "pi-multica-spine"],
-    excludes: ["@offbynan/pi-cursor-provider", "@howaboua/pi-codex-conversion"],
+    excludes: ["@offbynan/pi-cursor-provider", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
   },
   "pi-spark-router": {
     includes: ["pi-fff"],
-    excludes: ["pi-multica-spine", "pi-smart-fetch", "@offbynan/pi-cursor-provider", "@howaboua/pi-codex-conversion"],
+    excludes: ["pi-multica-spine", "pi-smart-fetch", "@offbynan/pi-cursor-provider", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
   },
 };
 
 const iosExtensionProfiles = {
   "ios-cursor-builder": {
     includes: ["pi-mcp-adapter", "@rahularya01/pi-cursor"],
-    excludes: ["pi-smart-fetch", "@howaboua/pi-codex-conversion"],
+    excludes: ["pi-smart-fetch", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
   },
   "ios-codex54-builder": {
-    includes: ["pi-mcp-adapter", "@howaboua/pi-codex-conversion"],
+    includes: ["pi-mcp-adapter", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
     excludes: ["pi-smart-fetch", "@offbynan/pi-cursor-provider"],
   },
   "ios-codex55-fixer": {
-    includes: ["pi-smart-fetch", "pi-mcp-adapter", "@howaboua/pi-codex-conversion"],
+    includes: ["pi-smart-fetch", "pi-mcp-adapter", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
     excludes: ["@offbynan/pi-cursor-provider"],
   },
   "ios-codex55-planner": {
-    includes: ["pi-smart-fetch", "@howaboua/pi-codex-conversion"],
+    includes: ["pi-smart-fetch", "@howaboua/pi-codex-conversion", "@howaboua/pi-codex-provider"],
     excludes: ["pi-mcp-adapter", "context-mode", "pi-fff", "@offbynan/pi-cursor-provider"],
   },
 };
@@ -111,6 +113,7 @@ const bundledPackages = [
   "@connectrpc/connect",
   "@cursor/sdk",
   "@howaboua/pi-codex-conversion",
+  "@howaboua/pi-codex-provider",
   "@rahularya01/pi-cursor",
   "pi-cursor-embedded-compat",
   "pi-cursor-sdk",
@@ -140,6 +143,25 @@ test("package declares all Multica agent extension dependencies", () => {
   for (const name of bundledPackages) {
     assert.ok(packageJson.dependencies[name], `missing dependency ${name}`);
     assert.ok(packageJson.bundledDependencies.includes(name), `missing bundled dependency ${name}`);
+  }
+});
+
+test("Codex bundles use the 5.x published entry points and split provider", async () => {
+  assert.match(packageJson.dependencies["@howaboua/pi-codex-conversion"], /^\^5\.5\.0$/);
+  assert.equal(packageJson.dependencies["@howaboua/pi-codex-provider"], "0.1.4");
+  assert.ok(packageJson.bundledDependencies.includes("@howaboua/pi-codex-provider"));
+  for (const pkg of ["@earendil-works/pi-ai", "@earendil-works/pi-coding-agent", "@earendil-works/pi-tui"]) {
+    assert.equal(packageJson.peerDependencies[pkg], ">=1.10.0");
+    assert.equal(packageJson.devDependencies[pkg], "1.10.0");
+  }
+  for (const slug of ["codex-release-engineer", "ios-codex54-builder", "ios-codex55-fixer", "ios-codex55-planner"]) {
+    const source = await readFile(new URL(`../bundles/${slug}/extensions/index.ts`, import.meta.url), "utf8");
+    assert.match(source, /@howaboua\/pi-codex-conversion\/dist\/index\.js/);
+    assert.match(source, /@howaboua\/pi-codex-provider\/dist\/index\.js/);
+    assert.doesNotMatch(source, /@howaboua\/pi-codex-conversion\/src\/index\.ts/);
+    const conversionCall = source.indexOf("await codexConversion(pi)");
+    const providerCall = source.indexOf("await codexProvider(pi)");
+    assert.ok(conversionCall >= 0 && providerCall > conversionCall);
   }
 });
 

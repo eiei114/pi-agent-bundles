@@ -46,6 +46,7 @@ pi install git:github.com/eiei114/pi-agent-bundles -l
 - `pi-smart-fetch`
 - `pi-multica-spine`
 - `@howaboua/pi-codex-conversion`
+- `@howaboua/pi-codex-provider` `0.1.4` (paired with Codex Conversion `5.5.0`; `0.1.5+` requires Pi `>=1.11.0`)
 - `@rahularya01/pi-cursor` (Cursor OAuth provider, loaded by Cursor bundles)
 - `pi-cursor-embedded-compat` (retained for SDK switch-back)
 - `pi-cursor-sdk` (retained for SDK switch-back)
@@ -67,6 +68,8 @@ Install the Git package on each runtime, then point `-e` at Pi's documented Git 
 ```bash
 pi install git:github.com/eiei114/pi-agent-bundles
 ```
+
+Codex bundles now require Pi `>=1.10.0` (raised from the Pi `1.1.0` minimum of Codex Conversion 3.x). Codex toolkit settings moved to `/pcc`, provider settings/compaction/usage moved to `/openai-codex`, and the default VM Code mode exposes only `exec` and `wait` at top level while `read`, `bash`, `edit`, `write`, `exec_command`, `write_stdin`, `apply_patch`, `view_image`, other Pi extension tools, and MCP tools are called through `exec`. See `CHANGELOG.md` for the full behavior change list.
 
 Verify before enabling scheduled work:
 

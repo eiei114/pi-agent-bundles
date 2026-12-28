@@ -6,6 +6,8 @@ Bundle slug: `codex-release-engineer`
 
 Expensive release/complex engineering fallback role after cheaper routes fail.
 
+Codex toolkit: `@howaboua/pi-codex-conversion` 5.5 with `@howaboua/pi-codex-provider` 0.1.4 (requires Pi `>=1.10.0`). Configure toolkit settings with `/pcc` and provider settings with `/openai-codex`. The default VM Code mode exposes only `exec` and `wait`; call `read`, `bash`, `edit`, `write`, `exec_command`, `write_stdin`, `apply_patch`, `view_image`, other Pi extension tools, and MCP tools through `exec`.
+
 ## Resources
 
 - `extensions/status.ts` — registers `/codex-release-engineer:bundle-status` for load verification.
