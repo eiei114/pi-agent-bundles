@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.3 - 2026-12-29
+
+### Changed
+
+- Update bundled runtime dependencies: `@howaboua/pi-codex-conversion` to `^3.0.52` (latest 3.x; the 5.x line requires Pi `>=1.10.0` and no longer ships the `src/index.ts` entry that the Codex bundles import), `@rahularya01/pi-cursor` to `1.4.39`, `pi-cursor-embedded-compat` to `0.2.9`, `pi-fff` to `^0.1.14`, `pi-fff-non-ascii-guard` to `^0.2.4`, `pi-mcp-adapter` to `^7.0.1`, `pi-model-fallback` to `0.6.6`, `pi-multica-spine` to `^0.12.33`, and `pi-smart-fetch` to `^0.3.23`. Update dev tooling `@types/node` to `^26.6.12` and `typescript` to `7.1.2`.
+- Keep the registered Cursor SDK graph pinned at `@cursor/sdk` `1.0.31`, `@connectrpc/connect` `1.7.0`, `@bufbuild/protobuf` `1.10.0`, and `pi-cursor-sdk` `0.3.6`. `pi-cursor-embedded-compat` only registers the Cursor SDK 1.0.x graphs, and `@cursor/sdk` `1.6.1` drops the protobuf/Connect dependencies that the dependency contract validates.
+
 ## 0.11.2 - 2026-12-29
 
 ### Changed
